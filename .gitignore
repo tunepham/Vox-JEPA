@@ -159,6 +159,13 @@ ENV/
 env.bak/
 venv.bak/
 
+# Vox-JEPA: robot calibration, datasets, model weights
+my_follower.json
+*:Zone.Identifier
+data/
+checkpoints/
+voxjepa/start img/
+
 # Spyder project settings
 .spyderproject
 .spyproject

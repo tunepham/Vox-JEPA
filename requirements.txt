@@ -1,0 +1,30 @@
+# Everything the code in voxjepa/, scripts/ and tests/ imports. Keep in step with pyproject.toml.
+#   python3.12 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pip install -e . --no-deps
+# System packages for the microphone: sudo apt install libportaudio2 libasound2-plugins
+# System packages for OpenCV windows (scripts/test_detector.py): sudo apt install libsm6 libice6
+
+# robot
+lerobot[feetech,placo-dep]>=0.7   # arm driver, cameras, IK
+scipy                             # rotations in robot.py
+
+# world model and planner
+torch
+numpy
+
+# speech-to-text
+cactus-compute[mic]>=4.2          # Whistle; the mic extra brings sounddevice and soxr
+sounddevice                       # microphone capture
+soxr                              # resampling to 16 kHz
+
+# detector: command text -> target noun -> bounding box
+ultralytics>=8.4                  # YOLOE-v8-L (THU-MIG/yoloe); also pulls opencv-python
+spacy>=3.8,<3.9                   # noun-phrase extraction
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+
+# config and scripts
+pyyaml
+opencv-python-headless            # scripts/record_goal_images.py
+
+# development
+pytest>=8.1
+ruff>=0.14
