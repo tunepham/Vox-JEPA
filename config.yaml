@@ -1,0 +1,39 @@
+robot:
+  port: /dev/ttyACM0
+  id: my_follower                       # calibration name in ~/.cache/huggingface/lerobot
+  urdf_path: SO101/so101_new_calib.urdf # from the SO-ARM100 repo; not checked in
+  ee_frame: gripper_frame_link
+  max_relative_target: 10.0             # largest joint change per command, degrees
+
+cameras:                                # first entry is the planning camera
+  front:
+    index: 0
+    width: 640
+    height: 480
+    fps: 30
+
+stt:                                    # push-to-talk: Enter starts recording, Enter stops
+  backend: auto                         # alsa: sound card directly (WSL + usbipd mic); sounddevice: PulseAudio
+  device: null                          # alsa: /dev/snd/pcmC0D0c, sounddevice: name or index; null = first/default
+  language: en                          # en de fr es it nl pl, or null to detect
+  keywords: null                        # optional words to bias towards, e.g. [cup, screwdriver]
+
+detector:                               # YOLOE-v8-L, open-vocabulary, prompted with the command's nouns
+  weights: checkpoints/yoloe-v8l-seg.pt # downloaded there on first run, with its text encoder (~700 MB total)
+  device: cuda
+
+world_model:
+  device: cuda
+
+cem:                                    # V-JEPA 2-AC reference planner defaults
+  horizon: 2
+  samples: 400
+  topk: 10
+  steps: 10
+  max_delta: 0.05                       # largest xyz move per step, metres
+  momentum: 0.15
+
+thresholds:
+  goal_distance: 0.2                    # latent L1 below this counts as reached; placeholder, tune on the robot
+  detect_score: 0.3
+  max_steps: 50                         # plan/act steps before giving up on a command
